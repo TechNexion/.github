@@ -1,6 +1,58 @@
+![BSP Release Notes 2021-2026](https://img.shields.io/badge/BSP_Release_Notes-2021--2026-2ea44f?style=for-the-badge)
+![Yocto 2.5 to 6.0](https://img.shields.io/badge/Yocto-2.5_to_6.0-0078D4?style=for-the-badge)
+![Release 2026 Q4](https://img.shields.io/badge/Release-2026_Q4-orange?style=for-the-badge)
+
 Leading manufacturer in the embedded computing industry and marketleader for ARM based SoM (system on modules), Embedded Camera Modules and Machine Vision Camera Solutions.
 
 http://www.technexion.com
+
+## Long-Term Software Maintenance
+
+TechNexion’s Yocto BSP release history includes Linux kernel upgrades and updates for existing hardware.
+
+**Same hardware. Newer software.**
+
+We published prebuilt images for **PICO-IMX6** with both Yocto 3.0 in [2021 Q1](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp30-2021q1) and Yocto 6.0 in [2026 Q4](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp60-2026q4), more than five years apart.
+
+<!-- yocto-releases:start -->
+
+| Quarter | Yocto version | Documentation |
+| :--- | :--- | :--- |
+| 2026 Q4 | 6.0 (Wrynose) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp60-2026q4) |
+| 2026 Q4 | 5.0 (Scarthgap) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp50-2026q4) |
+| 2026 Q3 | 6.0 (Wrynose) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp60-2026q3) |
+| 2026 Q2 | 5.3 (Whinlatter) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp53-2026q2) |
+| 2026 Q1 | 5.2 (Walnascar) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp52-2026q1) |
+
+<details>
+<summary>Earlier Yocto releases</summary>
+
+| Quarter | Yocto version | Documentation |
+| :--- | :--- | :--- |
+| 2026 Q1 | 5.0 (Scarthgap) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp50-2026q1) |
+| 2025 Q4 | 5.2 (Walnascar) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp52-2025q4) |
+| 2025 Q3 | 5.2 (Walnascar) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp52-2025q3) |
+| 2025 Q2 | 5.0 (Scarthgap) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp50-2025q2) |
+| 2025 Q1 | 5.0 (Scarthgap) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp50-2025q1) |
+| 2024 Q4 | 5.0 (Scarthgap) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp50-2024q4) |
+| 2024 Q3 | 4.2 (Mickledore) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp42-2024q3) |
+| 2024 Q3 | 4.0 (Kirkstone) · TI | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp40-61y-09010006) |
+| 2024 Q2 | 4.2 (Mickledore) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp42-2024q2) |
+| 2024 Q1 | 4.0 (Kirkstone) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp40-2024q1) |
+| 2023 Q4 | 4.0 (Kirkstone) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp40-2023q4) |
+| 2023 Q2 | 4.0 (Kirkstone) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp40-2023q2) |
+| 2023 Q1 R2 | 4.0 (Kirkstone) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp40-2023q1-r2) |
+| 2023 Q1 | 4.0 (Kirkstone) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp40-2023q1) |
+| 2022 Q2 | 3.3 (Hardknott) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp33-2022q2) |
+| 2022 Q1 | 3.3 (Hardknott) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp33-2022q1) |
+| 2021 Q4 | 3.0 (Zeus) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp30-2021q4) |
+| 2021 Q1 | 3.0 (Zeus) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/release-notes-yp30-2021q1) |
+
+</details>
+
+<!-- yocto-releases:end -->
+
+[View all Yocto release notes](https://developer.technexion.com/docs/category/release-notes)
 
 <br/> 
 
