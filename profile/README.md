@@ -1,6 +1,7 @@
-![BSP Release Notes 2021-2026](https://img.shields.io/badge/BSP_Release_Notes-2021--2026-2ea44f?style=for-the-badge)
-![Yocto 2.5 to 6.0](https://img.shields.io/badge/Yocto-2.5_to_6.0-0078D4?style=for-the-badge)
-![Release 2026 Q4](https://img.shields.io/badge/Release-2026_Q4-orange?style=for-the-badge)
+[![BSP Release Notes 2021-2026](https://img.shields.io/badge/BSP_Release_Notes-2021--2026-2ea44f?style=for-the-badge)](#long-term-software-maintenance)
+[![Yocto 2.5 to 6.0](https://img.shields.io/badge/Yocto-2.5_to_6.0-0078D4?style=for-the-badge)](https://developer.technexion.com/docs/category/release-notes)
+[![Debian 12 to 13](https://img.shields.io/badge/Debian-12_to_13-A81D33?style=for-the-badge)](https://developer.technexion.com/docs/embedded-software/linux/debian)
+[![Latest Release 2026 Q4](https://img.shields.io/badge/Latest_Release-2026_Q4-orange?style=for-the-badge)](https://developer.technexion.com/docs/embedded-software/linux/debian/release-notes/release-notes-2026q4-flexbuild-v2606)
 
 Leading manufacturer in the embedded computing industry and marketleader for ARM based SoM (system on modules), Embedded Camera Modules and Machine Vision Camera Solutions.
 
@@ -53,6 +54,29 @@ We published prebuilt images for **PICO-IMX6** with both Yocto 3.0 in [2021 Q1](
 <!-- yocto-releases:end -->
 
 [View all Yocto release notes](https://developer.technexion.com/docs/category/release-notes)
+
+<!-- debian-releases:start -->
+
+| Quarter | Debian version | Documentation |
+| :--- | :--- | :--- |
+| 2026 Q4 | 13 (trixie) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/debian/release-notes/release-notes-2026q4-flexbuild-v2606) |
+| 2026 Q2 | 13 (trixie) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/debian/release-notes/release-notes-2026q2-flexbuild-v2512) |
+| 2026 Q1 | 13 (trixie) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/debian/release-notes/release-notes-2026q1-flexbuild-v2512) |
+| 2025 Q3 | 12 (bookworm) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/debian/release-notes/release-notes-2025q3-flexbuild-v2506) |
+| 2025 Q2 | 12 (bookworm) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/debian/release-notes/release-notes-2025q2-flexbuild-v2412) |
+
+<details>
+<summary>Earlier Debian releases</summary>
+
+| Quarter | Debian version | Documentation |
+| :--- | :--- | :--- |
+| 2025 Q1 | 12 (bookworm) | [Release notes](https://developer.technexion.com/docs/embedded-software/linux/debian/release-notes/release-notes-2025q1-flexbuild-v2412) |
+
+</details>
+
+<!-- debian-releases:end -->
+
+[View Debian BSP documentation](https://developer.technexion.com/docs/embedded-software/linux/debian)
 
 <br/> 
 

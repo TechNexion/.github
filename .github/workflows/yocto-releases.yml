@@ -1,4 +1,4 @@
-name: Refresh Yocto releases
+name: Refresh Yocto and Debian releases
 on:
   schedule:
     - cron: '17 1 * * 1'
@@ -22,5 +22,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add profile/README.md
-          git commit -m "Refresh Yocto release history"
+          git commit -m "Refresh Yocto and Debian release history"
           git push

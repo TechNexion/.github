@@ -1,4 +1,4 @@
-"""Refresh the organization profile from TechNexion's Yocto release index."""
+"""Refresh the organization profile from TechNexion's Yocto and Debian release indexes."""
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -7,16 +7,19 @@ from urllib.request import urlopen
 
 INDEX = "https://developer.technexion.com/docs/category/release-notes"
 PREFIX = "https://developer.technexion.com/docs/embedded-software/linux/yocto/release-notes/"
+DEBIAN = "https://developer.technexion.com/docs/embedded-software/linux/debian"
+DEBIAN_PREFIX = DEBIAN + "/release-notes/"
 START = "<!-- yocto-releases:start -->"
 END = "<!-- yocto-releases:end -->"
 TITLE = re.compile(
-    r"Yocto (\d+\.\d+) \(([A-Za-z0-9 -]+)\) (\d{4})Q([1-4])"
+    r"(?:Yocto|Debian) (\d+(?:\.\d+)?) \(([A-Za-z0-9 -]+)\) (\d{4})Q([1-4])"
     r"(?: R(\d+))? Release Notes(?: (?:for )?([A-Za-z0-9 ()-]+))?"
 )
 
 
 class ReleaseIndex(HTMLParser):
-    def __init__(self):
+    def __init__(self, prefix):
+        self.prefix = prefix
         super().__init__()
         self.link = None
         self.rows = {}
@@ -24,8 +27,8 @@ class ReleaseIndex(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "a":
-            url = urljoin(INDEX, attrs.get("href") or "")
-            self.link = url if re.fullmatch(re.escape(PREFIX) + r"[a-zA-Z0-9_-]+/?", url) else None
+            url = urljoin(self.prefix, attrs.get("href") or "")
+            self.link = url if re.fullmatch(re.escape(self.prefix) + r"[a-zA-Z0-9_-]+/?", url) else None
         if self.link and self.link not in self.rows:
             match = TITLE.fullmatch(attrs.get("title") or "")
             if match:
@@ -41,54 +44,82 @@ class ReleaseIndex(HTMLParser):
             self.link = None
 
 
-def table(rows):
-    return "\n".join(["| Quarter | Yocto version | Documentation |", "| :--- | :--- | :--- |", *rows])
+def table(rows, system):
+    return "\n".join([f"| Quarter | {system} version | Documentation |", "| :--- | :--- | :--- |", *rows])
 
 
-def badges(keys):
-    year, quarter = keys[0][:2]
-    first_year = keys[-1][0]
-    versions = [key[2] for key in keys]
+def version_text(version):
+    return ".".join(map(str, version))
+
+
+def badges(yocto, debian):
+    latest, url = max(debian[0], yocto[0], key=lambda release: release[0][:2])
+    year, quarter = latest[:2]
+    first_year = min(yocto[-1][0][0], debian[-1][0][0])
+    yocto_high = version_text(max(key[2] for key, _ in yocto))
+    versions = [key[2] for key, _ in debian]
+    debian_range = f"{version_text(min(versions))} to {version_text(max(versions))}"
     # TechNexion adopted Sumo before the public release notes began.
-    low = "2.5"
-    high = ".".join(map(str, max(versions)))
     items = [
-        ("BSP Release Notes", f"{first_year}-{year}", "2ea44f"),
-        ("Yocto", f"{low} to {high}", "0078D4"),
-        ("Release", f"{year} Q{quarter}", "orange"),
+        ("BSP Release Notes", f"{first_year}-{year}", "2ea44f", "#long-term-software-maintenance"),
+        ("Yocto", f"2.5 to {yocto_high}", "0078D4", INDEX),
+        ("Debian", debian_range, "A81D33", DEBIAN),
+        ("Latest Release", f"{year} Q{quarter}", "orange", url),
     ]
     images = []
-    for label, value, color in items:
+    for label, value, color, target in items:
         slug = f"{label}-{value.replace('-', '--')}-{color}".replace(" ", "_")
-        images.append(f"![{label} {value}](https://img.shields.io/badge/{slug}?style=for-the-badge)")
+        image = f"![{label} {value}](https://img.shields.io/badge/{slug}?style=for-the-badge)"
+        images.append(f"[{image}]({target})")
     return "\n".join(images)
 
 
-def refresh(original, html):
-    if original.count(START) != 1 or original.count(END) != 1:
-        raise ValueError("Expected one pair of Yocto release markers")
-    before, remainder = original.split(START)
-    old, after = remainder.split(END)
-    index = ReleaseIndex()
+def refresh_table(original, html, system):
+    prefix = {"Yocto": PREFIX, "Debian": DEBIAN_PREFIX}[system]
+    start = START.replace("yocto", system.lower())
+    end = END.replace("yocto", system.lower())
+    if original.count(start) != 1 or original.count(end) != 1:
+        raise ValueError(f"Expected one pair of {system} release markers")
+    before, remainder = original.split(start)
+    old, after = remainder.split(end)
+    index = ReleaseIndex(prefix)
     index.feed(html)
-    previous = set(re.findall(re.escape(PREFIX) + r"[^)]+", old))
+    previous = set(re.findall(re.escape(prefix) + r"[^)]+", old))
     if len(index.rows) < 5 or previous.difference(index.rows):
-        raise ValueError("Incomplete release index. Check the portal before removing historical links.")
-    keys, rows = zip(*sorted(index.rows.values(), reverse=True))
-    header, body = before.split("\n\n", 1)
-    if not header.startswith("![BSP Release Notes ") or header.count("img.shields.io/badge/") != 3:
-        raise ValueError("Expected three Yocto badges at the top of the profile")
-    before = badges(keys) + "\n\n" + body
-    section = [START, table(rows[:5])]
+        raise ValueError(f"Incomplete {system} release index. Check the portal before removing historical links.")
+    releases = sorted(((key, url) for url, (key, _) in index.rows.items()), reverse=True)
+    rows = [index.rows[url][1] for _, url in releases]
+    section = [start, table(rows[:5], system)]
     if rows[5:]:
-        section.extend(["<details>\n<summary>Earlier Yocto releases</summary>",
-                        table(rows[5:]), "</details>"])
-    section.append(END)
-    return before + "\n\n".join(section) + after
+        section.extend([f"<details>\n<summary>Earlier {system} releases</summary>",
+                        table(rows[5:], system), "</details>"])
+    section.append(end)
+    return before + "\n\n".join(section) + after, releases
+
+
+def refresh(original, yocto_html, debian_html):
+    header, body = original.split("\n\n", 1)
+    if not header.startswith("[![BSP Release Notes ") or header.count("img.shields.io/badge/") != 4:
+        raise ValueError("Expected four release badges at the top of the profile")
+    body, yocto = refresh_table(body, yocto_html, "Yocto")
+    body, debian = refresh_table(body, debian_html, "Debian")
+    return badges(yocto, debian) + "\n\n" + body
+
+
+def fetch(url):
+    with urlopen(url, timeout=30) as response:
+        return response.read().decode()
+
+
+def debian_notes_url(landing):
+    # The Debian landing page links to the latest article, whose sidebar lists all releases.
+    match = re.search(r'href="(/docs/embedded-software/linux/debian/release-notes/[a-zA-Z0-9_-]+/?)"', landing)
+    if not match:
+        raise ValueError("Missing Debian release notes link")
+    return urljoin(DEBIAN, match[1])
 
 
 if __name__ == "__main__":
     profile = Path("profile/README.md")
-    with urlopen(INDEX, timeout=30) as response:
-        updated = refresh(profile.read_text(), response.read().decode())
-    profile.write_text(updated)
+    notes = fetch(debian_notes_url(fetch(DEBIAN)))
+    profile.write_text(refresh(profile.read_text(), fetch(INDEX), notes))
